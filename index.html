@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CramKit</title>
+  <style>
+    :root {
+      --primary: #5146E5;
+      --bg: #F7F7FC;
+      --surface: #FFFFFF;
+      --text: #191A2E;
+      --muted: #5A5C75;
+      --border: #E5E6F2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+    }
+    h1 { margin: 0 0 8px; color: var(--primary); font-size: 1.9rem; }
+    h2 { margin: 28px 0 10px; font-size: 1.15rem; }
+    p, li { color: var(--text); }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .note {
+      background: #F1EFFF;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      margin: 16px 0;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: #F1F1F9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for CramKit</h1>
+    <div class="meta">
+      <strong>Effective date:</strong> 30 December 2026 &nbsp;|&nbsp;
+      <strong>Package:</strong> <code>com.cramkit.app</code><br />
+      <strong>Developer:</strong> Gaming Verse &nbsp;|&nbsp;
+      <strong>Contact:</strong> <a href="mailto:gamingverse.support@gmail.com">gamingverse.support@gmail.com</a> &nbsp;|&nbsp;
+      <strong>Jurisdiction:</strong> India
+    </div>
+
+    <h2>1. Overview</h2>
+    <p>CramKit is an offline-first student productivity app that provides academic calculators (CGPA, Percentage, and Attendance), a foreground 25-minute Study Timer, and a local To-Do List. CramKit does not require an account, does not connect to developer-operated servers, and does not request the Android <code>INTERNET</code> permission.</p>
+
+    <h2>2. Data We Collect and How It Is Handled</h2>
+    <ul>
+      <li><strong>No direct collection by the developer:</strong> CramKit does not collect, transmit, sell, or share personal information with the developer or any third-party servers.</li>
+      <li><strong>No account or identity data:</strong> CramKit does not ask for your name, email address, phone number, login credentials, or device advertising ID.</li>
+      <li><strong>No analytics, tracking, or advertising SDKs:</strong> This release contains no analytics, crash-reporting, telemetry, or advertising SDKs. An internal <code>AdProvider</code> interface exists strictly as a no-op placeholder (<code>NoOpAdProvider</code>) and renders no ads and makes no network requests. If advertising or analytics are added in a future release, this policy and the Google Play Data Safety disclosure will be updated beforehand.</li>
+    </ul>
+
+    <h2>3. Data Stored Locally on Your Device</h2>
+    <ul>
+      <li><strong>To-Do List:</strong> Tasks you create (title, completion status, and creation timestamp) are stored locally on your device inside an SQLite database managed by AndroidX Room (<code>student_utility.db</code>).</li>
+      <li><strong>Calculators &amp; Study Timer:</strong> Inputs, results, and timer countdown state are kept only in memory while the app session is active and are cleared when the app process stops.</li>
+      <li><strong>Preferences &amp; files:</strong> CramKit does not write separate <code>SharedPreferences</code>, <code>DataStore</code> files, or external storage files.</li>
+    </ul>
+
+    <h2>4. Android System Backup (<code>allowBackup</code>)</h2>
+    <p>CramKit currently sets <code>android:allowBackup="true"</code> with default Android backup behavior. Depending on your device settings, Android Auto Backup or device-to-device transfer may include your local To-Do database (<code>student_utility.db</code>) in your own Google account backup managed by Android/Google. The developer does not have access to this backup. You may disable backup in your device's system settings.</p>
+
+    <h2>5. App Permissions and Components</h2>
+    <ul>
+      <li>CramKit requests <strong>no dangerous runtime permissions</strong> (no internet, location, camera, microphone, contacts, calendar, SMS, or external storage access).</li>
+      <li>The only <code>&lt;uses-permission&gt;</code> in the merged release manifest is <code>com.cramkit.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>, a standard signature-level internal permission added by AndroidX Core.</li>
+      <li>Standard AndroidX runtime libraries (<code>androidx.core</code>, <code>androidx.compose</code>, <code>androidx.lifecycle</code>, <code>androidx.navigation</code>, <code>androidx.room</code>, <code>androidx.startup</code>, <code>androidx.emoji2</code>, and <code>androidx.profileinstaller</code>) are bundled for UI, navigation, local storage, and startup optimization.</li>
+    </ul>
+
+    <h2>6. Third-Party Platform Services (Google Play)</h2>
+    <p>If you install CramKit through the Google Play Store, Google Play may independently collect install, update, crash/ANR, or compatibility diagnostics under Google's own Privacy Policy. CramKit itself does not transmit data to Google or any third party.</p>
+
+    <h2>7. Data Retention and Deletion</h2>
+    <p>You can delete individual To-Do tasks inside the app, or remove all local app data via <strong>Settings &rarr; Apps &rarr; CramKit &rarr; Storage &rarr; Clear storage</strong> or by uninstalling the app. Backups created by Android Auto Backup can be managed in your Google account backup settings.</p>
+
+    <h2>8. Children's Privacy</h2>
+    <p>CramKit does not knowingly collect personal information from anyone, including children under 13 (or the applicable age in your jurisdiction). Because the app works offline with no accounts, tracking, or remote data transmission, no personal data is sent to the developer.</p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>If CramKit's features, permissions, backup settings, or third-party libraries change, this policy will be updated with a new effective date prior to release.</p>
+
+    <h2>10. Contact</h2>
+    <p>Developer: Gaming Verse<br />Email: <a href="mailto:gamingverse.support@gmail.com">gamingverse.support@gmail.com</a><br />Country: India</p>
+  </main>
+</body>
+</html>
